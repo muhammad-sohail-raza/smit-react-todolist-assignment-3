@@ -1,35 +1,40 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import './App.css';
+function App (){
 
-function App() {
-  const [count, setCount] = useState(0)
+const [count , setcount] = useState(0)
 
-  function increement () {
-    setCount(count + 1)
-    
-  }
+function increement () {
+   setcount(count + 1) 
 
-  function decreement () {
-    if(count <= 0){
-      setCount(0)
-    }else{
-      setCount(count - 1)
-    }
-  }
-
-  function reset () {
-    setCount(0)
-  }
-
-  return (
-    <>
-     <div>
-      <h2>{count}</h2>
-      <button onClick = {increement}>+</button>
-      <button onClick = {decreement}>-</button>
-      <button onClick = {reset}>Reset</button>
-     </div> 
-    </>
-  )
 }
 
-export default App
+function decreement () {
+  if(count <= 0){
+    setcount(0) 
+  }else{
+    setcount(count - 1) 
+  }
+}
+
+function reset () {
+  setcount(0) 
+}
+
+
+return( 
+<>
+
+<div className='container'>
+  <div className='head'><h1>{count}</h1></div>
+  <div className='counter'>
+  <button onClick = {decreement}>-</button>
+  <button onClick={increement}>+</button>
+  <button onClick={reset}>Reset</button>
+  </div>
+</div>
+
+</>
+)}
+
+export default App 
